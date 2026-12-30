@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora Etapa Niño</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icono-192.png"><link rel="apple-touch-icon" href="icono-iphone.png"><meta name="apple-mobile-web-app-title" content="Etapa Niño"><meta name="theme-color" content="#f8f3f5"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="bebe-192.png"><link rel="apple-touch-icon" href="bebe-iphone.png"><meta name="apple-mobile-web-app-title" content="Etapa Niño"><meta name="theme-color" content="#f8f3f5"><meta name="robots" content="noindex">
 <meta name="claude:search" content="Calculadora de fechas de la Etapa Niño, versión de prueba con reglas 2026. La persona escribe la fecha de nacimiento y ve las citas, las ventanas de cada servicio (CRED, dosaje, hierro, vacunas, tamizajes) y los avisos de control fuera de fecha. Página para celular con una lista breve que se abre al tocar, accesos con iconos, cálculo de hemoglobina ajustada por altitud, calendario del tratamiento de anemia, fondo claro con acento carmesí; no pide datos personales.">
 <style>
 /* Una sola página, sin nada externo: funciona sin internet una vez abierta. */
@@ -640,6 +640,18 @@ pinta();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(()=>{const st=matchMedia('(display-mode:standalone)').matches||navigator.standalone;if(st)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),sam=/SamsungBrowser/.test(ua),dentro=/; wv\)|FBAN|FBAV|Instagram/.test(ua);
+const d=document.createElement('div');d.className='in inst';
+const pasos=ios?'Abra este enlace en <b>Safari</b>, toque <b>Compartir</b> y luego <b>Agregar a inicio</b>.':dentro?'Primero abra este enlace en <b>Chrome</b>. Ahí toque los tres puntos y elija <b>Agregar a la pantalla principal</b>.':sam?'Toque el menú de tres rayas, luego <b>Agregar página a</b> y <b>Pantalla de inicio</b>.':!/Android|Mobile/.test(ua)?'En la computadora, ábrala en <b>Chrome</b> o <b>Edge</b> y haga clic en el icono de instalar, a la derecha de la barra de direcciones.':'En Chrome, toque los tres puntos, baje en la lista y elija <b>Agregar a la pantalla principal</b>. Si no aparece, revise que no esté en modo incógnito.';
+d.innerHTML='<button type="button" id="ins" hidden>Instalar</button><details><summary>Cómo instalarla</summary><p>'+pasos+'</p></details>';
+const f=document.querySelector('footer');f.parentNode.insertBefore(d,f);const b=d.firstChild,t=d.lastChild;let ev=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false;t.hidden=true});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true;t.hidden=false};
+addEventListener('appinstalled',()=>{d.innerHTML='<p>Listo. Ya puede abrirla desde su icono, «Etapa Niño».</p>'});
+})()</script>
+<style>.inst{padding-top:6px;padding-bottom:6px}.inst button{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--main);color:var(--on);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.inst summary{min-height:44px;padding:10px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px;color:var(--mut);cursor:pointer}.inst button[hidden],.inst details[hidden]{display:none}.inst p{font-size:15px;line-height:1.5}</style>
 <script>if('serviceWorker' in navigator&&location.protocol=='https:'||location.hostname=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
