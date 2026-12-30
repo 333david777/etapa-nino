@@ -1,5 +1,5 @@
 // Con internet trae la version nueva; sin internet usa la guardada
-const C='etapa-nino-b49f53d5',L=['./','./index.html','./manifest.json','./bebe-192.png','./bebe-512.png'];
+const C='etapa-nino-8634bb3c',L=['./','./index.html','./manifest.json','./bebe-192.png','./bebe-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('etapa-nino-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
